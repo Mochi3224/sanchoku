@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>和ノ恵 直売所</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-red: #B3424A; /* 和風の深みのある赤（蘇芳色） */
+            --dark-red: #8C2E35;
+            --bg-color: #F9F7F1; /* 和紙のような温かみのある白 */
+            --text-main: #333333;
+            --text-light: #666666;
+            --border-color: #D3C3B1;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Serif JP', serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            background-image: 
+                radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow-x: hidden;
+        }
+
+        /* アニメーション */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInAnim 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeInAnim {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: var(--main-red);
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-bottom: 5px solid var(--dark-red);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            margin: 0 0 1.2rem 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .catchphrase {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            margin: 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .catchphrase::before, .catchphrase::after {
+            content: "◆";
+            margin: 0 10px;
+            font-size: 1rem;
+            color: #FFD700;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 1rem;
+        }
+
+        /* セクションタイトル */
+        h2.section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--main-red);
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        h2.section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--main-red);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* 商品一覧 */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            cursor: default;
+            overflow: hidden;
+        }
+
+        /* 上部のアクセントライン */
+        .product-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--main-red);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(179, 66, 74, 0.15);
+            border-color: var(--main-red);
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-icon {
+            font-size: 3.8rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .product-card:hover .product-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 0.8rem 0;
+            color: var(--dark-red);
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* 掲示板セクション */
+        .board-section {
+            background: white;
+            border: 2px solid var(--border-color);
+            padding: 3.5rem;
+            border-radius: 12px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.01);
+            position: relative;
+        }
+
+        /* プレビュー警告バナー（和風テイスト） */
+        .preview-banner {
+            background-color: #FFF9F3;
+            border: 1px dashed var(--main-red);
+            color: var(--dark-red);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            text-align: center;
+            line-height: 1.6;
+            animation: fadeInAnim 0.5s ease forwards;
+        }
+
+        /* ボタン（物理的な押し心地を追求） */
+        .btn {
+            background: linear-gradient(135deg, var(--main-red) 0%, var(--dark-red) 100%);
+            color: white;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #6A2127, 0 10px 15px rgba(179, 66, 74, 0.2);
+            transition: all 0.15s ease;
+            position: relative;
+            outline: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(2px);
+            box-shadow: 0 4px 0 #6A2127, 0 6px 10px rgba(179, 66, 74, 0.25);
+            filter: brightness(1.05);
+        }
+
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 #6A2127, 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: translateY(6px);
+        }
+
+        /* 入力フォーム */
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+            color: var(--dark-red);
+            font-size: 1.05rem;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: var(--bg-color);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--main-red);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(179, 66, 74, 0.15);
+        }
+
+        .form-actions {
+            text-align: right;
+        }
+
+        /* コメントリスト */
+        .comment-list {
+            list-style: none;
+            padding: 0;
+            margin: 3.5rem 0 0 0;
+            border-top: 2px dashed var(--border-color);
+        }
+
+        .comment-item {
+            padding: 1.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+            animation: fadeInAnim 0.6s ease forwards;
+        }
+
+        .comment-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+        }
+
+        .comment-name {
+            font-weight: 700;
+            color: var(--dark-red);
+            font-size: 1.1rem;
+        }
+        
+        .comment-name::after {
+            content: " 様";
+            font-size: 0.85em;
+            color: var(--text-light);
+            font-weight: normal;
+        }
+
+        .comment-date {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .comment-text {
+            line-height: 1.7;
+            white-space: pre-wrap;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+        
+        .loading {
+            text-align: center;
+            color: var(--text-light);
+            margin: 3rem 0;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="fade-in">
+        <h1>和ノ恵 直売所</h1>
+        <p class="catchphrase">こだわり抜いた野菜です</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title fade-in delay-1">本日のお品書き</h2>
+        <div class="products">
+            <div class="product-card fade-in delay-1">
+                <div class="product-icon">🍅</div>
+                <h3 class="product-name">大玉トマト</h3>
+                <p class="product-desc">太陽の恵みをたっぷり浴びた、濃厚で甘みのある自慢のトマトです。</p>
+            </div>
+            
+            <div class="product-card fade-in delay-2">
+                <div class="product-icon">🍒</div>
+                <h3 class="product-name">ミニトマト</h3>
+                <p class="product-desc">お弁当やサラダに彩りを。フルーツのように甘く弾ける食感です。</p>
+            </div>
+            
+            <div class="product-card fade-in delay-3">
+                <div class="product-icon">🌿</div>
+                <h3 class="product-name">オクラ</h3>
+                <p class="product-desc">粘りが強く、夏バテ防止に最適。朝採れの新鮮なものをお届けします。</p>
+            </div>
+            
+            <div class="product-card fade-in delay-3">
+                <div class="product-icon">🍈</div>
+                <h3 class="product-name">メロン</h3>
+                <p class="product-desc">上品な香りと、とろけるような甘さ。特別な日のご褒美にどうぞ。</p>
+            </div>
+        </div>
+
+        <div class="board-section fade-in delay-2">
+            <h2 class="section-title">ご来店帳（掲示板）</h2>
+            
+            <div id="preview-banner" class="preview-banner" style="display: none;">
+                ⚠️ <strong>Firebase configが設定されていないため、現在プレビューモードです。</strong><br>
+                このモードでは、書き込まれた内容はブラウザ（LocalStorage）に一時的に保存されます。
+            </div>
+
+            <p style="text-align: center; margin-bottom: 2.5rem;">ご感想やご要望など、お気軽に記帳くださいませ。</p>
+            
+            <form id="comment-form">
+                <div class="form-group">
+                    <label for="nameInput">お名前</label>
+                    <input type="text" id="nameInput" placeholder="名無し" maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label for="textInput">お声</label>
+                    <textarea id="textInput" rows="4" placeholder="野菜の感想などをどうぞ！" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn" id="submitBtn">記帳する</button>
+                </div>
+            </form>
+
+            <ul class="comment-list" id="comment-list">
+                <li class="loading" id="loading-msg">読み込み中...</li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+        // ==========================================
+        // 【ここに自分のconfigを貼る】
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        let db;
+        let isPreviewMode = false;
+
+        // Firebase Configが初期状態のままであればプレビューモードとして扱う
+        if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_API_KEY" || firebaseConfig.apiKey.startsWith("YOUR_")) {
+            isPreviewMode = true;
+        }
+
+        // 起動処理
+        if (isPreviewMode) {
+            // プレビュー表示
+            document.getElementById("preview-banner").style.display = "block";
+            loadLocalComments();
+        } else {
+            // Firebase本番起動
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                loadFirebaseComments();
+            } catch (error) {
+                console.error("Firebaseの初期化に失敗しました。configを確認してください。", error);
+                document.getElementById("loading-msg").textContent = "設定エラーが発生したため、掲示板をご利用いただけません。";
+            }
+        }
+
+        // --- コメント描画処理 (セキュリティのため textContent を徹底使用) ---
+        function renderComments(comments) {
+            const listEl = document.getElementById("comment-list");
+            listEl.innerHTML = ""; // 一旦クリア
+            
+            if (comments.length === 0) {
+                listEl.innerHTML = "<li class='loading'>まだ記帳がありません。最初のお声をどうぞ。</li>";
+                return;
+            }
+
+            comments.forEach((data) => {
+                const li = document.createElement("li");
+                li.className = "comment-item";
+
+                const metaDiv = document.createElement("div");
+                metaDiv.className = "comment-meta";
+                
+                const nameSpan = document.createElement("span");
+                nameSpan.className = "comment-name";
+                nameSpan.textContent = data.name || "名無し";
+                
+                const dateSpan = document.createElement("span");
+                dateSpan.className = "comment-date";
+                if (data.createdAt) {
+                    const date = new Date(data.createdAt);
+                    dateSpan.textContent = `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+                }
+                
+                metaDiv.appendChild(nameSpan);
+                metaDiv.appendChild(dateSpan);
+
+                const textDiv = document.createElement("div");
+                textDiv.className = "comment-text";
+                textDiv.textContent = data.text;
+
+                li.appendChild(metaDiv);
+                li.appendChild(textDiv);
+                
+                listEl.appendChild(li);
+            });
+        }
+
+        // --- 【プレビューモード用】LocalStorage操作関数群 ---
+        function getLocalStorageComments() {
+            const localData = localStorage.getItem("direct_shop_comments");
+            if (localData) {
+                return JSON.parse(localData);
+            }
+            // 初期デモデータ
+            return [
+                { name: "直売所 太郎", text: "プレビューモードへようこそ！こちらのコメントはあなたのブラウザ（端末内）にのみ保存されています。Firebaseを設定すると実際のオンラインデータベースに切り替わります！", createdAt: new Date().getTime() - 120000 },
+                { name: "トマト大好き", text: "ここのトマトは甘みが強くて最高でした。また家族で買いに伺います！", createdAt: new Date().getTime() - 3600000 }
+            ];
+        }
+
+        function saveLocalStorageComment(name, text) {
+            const comments = getLocalStorageComments();
+            comments.unshift({
+                name: name,
+                text: text,
+                createdAt: new Date().getTime()
+            });
+            localStorage.setItem("direct_shop_comments", JSON.stringify(comments));
+        }
+
+        function loadLocalComments() {
+            const comments = getLocalStorageComments();
+            renderComments(comments);
+        }
+
+        // --- 【Firebase本番モード用】Firestore操作関数群 ---
+        async function loadFirebaseComments() {
+            const listEl = document.getElementById("comment-list");
+            try {
+                // collection(db, "comments") から getDocs + orderBy("createdAt", "desc") で新しい順に取得
+                const q = query(collection(db, "comments"), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(q);
+                
+                const comments = [];
+                querySnapshot.forEach((doc) => {
+                    comments.push(doc.data());
+                });
+                renderComments(comments);
+            } catch (error) {
+                console.error("Firestoreからのデータ取得に失敗しました: ", error);
+                listEl.innerHTML = "<li class='loading' style='color:red;'>読み込みエラーが発生しました。Firestoreのセキュリティルール等をご確認ください。</li>";
+            }
+        }
+
+        // --- コメント送信時のイベントリスナー ---
+        document.getElementById("comment-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            
+            const btn = document.getElementById("submitBtn");
+            const nameInput = document.getElementById("nameInput");
+            const textInput = document.getElementById("textInput");
+            
+            const nameVal = nameInput.value.trim() || "名無し";
+            const textVal = textInput.value.trim();
+            
+            if (!textVal) return;
+
+            // 送信中のボタンの「沈み込み」と無効化
+            btn.disabled = true;
+            btn.textContent = "記帳中...";
+            btn.style.boxShadow = "none";
+            btn.style.transform = "translateY(6px)";
+
+            try {
+                if (isPreviewMode) {
+                    // プレビュー時はLocalStorageに保存して擬似再読み込み
+                    saveLocalStorageComment(nameVal, textVal);
+                    textInput.value = "";
+                    loadLocalComments();
+                } else {
+                    // 本番時はFirestoreに保存して再読み込み
+                    await addDoc(collection(db, "comments"), {
+                        name: nameVal,
+                        text: textVal,
+                        createdAt: new Date().getTime()
+                    });
+                    textInput.value = "";
+                    await loadFirebaseComments();
+                }
+            } catch (error) {
+                console.error("送信に失敗しました: ", error);
+                alert("送信に失敗しました。");
+            } finally {
+                // ボタンの見た目・状態をリセット
+                btn.disabled = false;
+                btn.textContent = "記帳する";
+                btn.style.boxShadow = "";
+                btn.style.transform = "";
+            }
+        });
+    </script>
+</body>
+</html>
